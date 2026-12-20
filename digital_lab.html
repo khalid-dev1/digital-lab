@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>المعمل الرقمي | DIGITAL LAB</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--blue:#25a9ff;--cyan:#56e0ff;--text:#eef7ff;--muted:#a8bfd3;--line:#1c3a58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#10345b 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:18px clamp(16px,4vw,54px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#071426eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#1251a5);display:grid;place-items:center;font-size:23px;box-shadow:0 0 24px #168de866}.brand b{display:block;font-size:18px}.brand small{color:var(--cyan);letter-spacing:2px;font-size:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,a.btn{border:1px solid var(--line);background:#102944;color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;text-decoration:none;font:inherit}button:hover,a.btn:hover{border-color:var(--blue);background:#15395c}
+main{max-width:1180px;margin:auto;padding:28px 18px 70px}.hero{padding:38px clamp(20px,5vw,56px);border:1px solid #1c5480;border-radius:24px;background:linear-gradient(115deg,#0d2b4b,#0b1c32 68%);position:relative;overflow:hidden}.hero:after{content:"</>";position:absolute;left:5%;top:8%;font-size:clamp(70px,12vw,150px);font-weight:bold;color:#42baff12;direction:ltr}.tag{color:var(--cyan);font-size:13px}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.25;margin:12px 0}.hero p{max-width:650px;color:var(--muted);margin:0 0 22px}.primary{background:linear-gradient(90deg,#087bd0,#19b9e8);border:0;color:white;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.stat,.card,.workspace{background:linear-gradient(145deg,var(--panel),#0a1b30);border:1px solid var(--line);border-radius:17px;padding:18px}.stat strong{font-size:25px;color:var(--cyan);display:block}.stat span{color:var(--muted);font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{transition:.2s}.card:hover{transform:translateY(-3px);border-color:#278bc9}.icon{font-size:27px}.card h3{margin:6px 0}.card p{color:var(--muted);font-size:14px;min-height:48px}.card button{width:100%;margin-top:8px}
+.workspace{margin-top:18px;display:none}.workspace.active{display:block}.workspace h2{margin-top:0}.workspace textarea{width:100%;min-height:170px;direction:ltr;text-align:left;background:#06111f;color:#d9f3ff;border:1px solid #285071;border-radius:12px;padding:14px;font:14px/1.6 Consolas,monospace}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preview{width:100%;height:230px;border:1px solid var(--line);border-radius:12px;background:white}.hint{color:var(--muted);font-size:13px}.challenge{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.badge{background:#123b58;color:var(--cyan);padding:5px 10px;border-radius:30px;font-size:12px}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:13px}
+input{background:#06111f;color:white;border:1px solid #285071;padding:11px;border-radius:10px;font:inherit;width:min(100%,300px)}
+@media(max-width:760px){header{align-items:flex-start;gap:12px;flex-direction:column}nav{width:100%}nav button{flex:1}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero:after{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">⌘</div><div><b>المعمل الرقمي</b><small>DIGITAL LAB</small></div></div>
+ <nav><button onclick="goHome()">الرئيسية</button><button onclick="openLab('code')">مختبر البرمجة</button><button onclick="document.getElementById('challenges').scrollIntoView({behavior:'smooth'})">التحديات</button></nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="tag">مساحة التعلم والتجربة والابتكار</div>
+ <h1>تعلّم التقنية…<br>وحوّل أفكارك إلى إنجازات.</h1>
+ <p>مرحباً بك في المعمل الرقمي. هنا تتعلم مهارات الحاسب بالتطبيق العملي، وتنفذ الأنشطة والتحديات من جوالك أو جهازك مباشرة.</p>
+ <button class="primary" onclick="openLab('code')">ابدأ التجربة الآن ←</button>
+</section>
+<div class="stats">
+ <div class="stat"><strong id="points">0</strong><span>نقاط الإنجاز</span></div>
+ <div class="stat"><strong>6</strong><span>مجالات تعليمية</span></div>
+ <div class="stat"><strong>∞</strong><span>فرص للتعلّم والإبداع</span></div>
+</div>
+<div class="section-head"><div><h2>استكشف المختبرات</h2><p>اختر المجال وابدأ نشاطك العملي</p></div></div>
+<section class="grid">
+ <article class="card"><div class="icon">💻</div><h3>مختبر البرمجة</h3><p>اكتب أكواد HTML وشاهد نتيجة عملك فوراً.</p><button onclick="openLab('code')">افتح المختبر</button></article>
+ <article class="card"><div class="icon">🎨</div><h3>مختبر التصميم</h3><p>خطط لتصميم إعلان أو شعار وشارك فكرتك.</p><button onclick="openLab('design')">ابدأ النشاط</button></article>
+ <article class="card"><div class="icon">🛡️</div><h3>الأمن السيبراني</h3><p>تعرّف على علامات الرسائل والروابط المشبوهة.</p><button onclick="openLab('security')">ابدأ النشاط</button></article>
+ <article class="card"><div class="icon">🔎</div><h3>البحث العلمي</h3><p>تدرّب على اختيار المصادر والتحقق من المعلومات.</p><button onclick="openLab('research')">ابدأ النشاط</button></article>
+ <article class="card"><div class="icon">📊</div><h3>تطبيقات الحاسب</h3><p>تدرّب على الجداول والعروض والمستندات.</p><button onclick="openLab('apps')">ابدأ النشاط</button></article>
+ <article class="card"><div class="icon">🏆</div><h3>التحديات</h3><p>أنجز تحديات قصيرة واجمع نقاط التميز.</p><button onclick="document.getElementById('challenges').scrollIntoView({behavior:'smooth'})">شاهد التحديات</button></article>
+</section>
+
+<section class="workspace" id="code">
+ <h2>💻 مختبر البرمجة – أنشئ موقعك الأول</h2>
+ <p class="hint">اكتب HTML وCSS وJavaScript في الخانات، ثم اضغط تشغيل لمشاهدة النتيجة مباشرة. يمكنك حفظ مشروعك على جهازك.</p>
+ <label for="studentName">اسم المشروع:</label>
+ <input id="studentName" placeholder="مثال: موقعي الأول">
+ <div class="section-head"><div><h3>1) HTML – محتوى الصفحة</h3></div><span class="badge">هيكل الصفحة</span></div>
+ <textarea id="htmlEditor" spellcheck="false" style="min-height:140px"><h1>مرحباً بكم في موقعي</h1>
+<p>أنا أتعلم تصميم صفحات الويب.</p>
+<button onclick="sayHello()">اضغط هنا</button></textarea>
+ <div class="section-head"><div><h3>2) CSS – تنسيق الصفحة</h3></div><span class="badge">الألوان والتصميم</span></div>
+ <textarea id="cssEditor" spellcheck="false" style="min-height:110px">body {
+  font-family: Arial;
+  text-align: center;
+  background: #eaf6ff;
+  padding: 30px;
+}
+h1 { color: #087bd0; }
+button { padding: 10px 18px; border: 0; border-radius: 8px; background: #087bd0; color: white; }</textarea>
+ <div class="section-head"><div><h3>3) JavaScript – التفاعل</h3></div><span class="badge">إضافة الحركة</span></div>
+ <textarea id="jsEditor" spellcheck="false" style="min-height:90px">function sayHello() {
+  alert("أهلاً بك في عالم البرمجة!");
+}</textarea>
+ <div class="actions">
+  <button class="primary" onclick="runEditors()">▶ تشغيل الكود</button>
+  <button onclick="saveProject()">حفظ المشروع على جهازي</button>
+  <button onclick="resetEditors()">إعادة المثال</button>
+  <button onclick="downloadProject()">تنزيل صفحة HTML</button>
+ </div>
+ <h3>معاينة النتيجة</h3>
+ <iframe class="preview" id="preview" title="معاينة صفحة الويب" sandbox="allow-scripts"></iframe>
+ <p class="hint" id="saveStatus" aria-live="polite">الحفظ يتم على هذا الجهاز والمتصفح فقط.</p>
+ <div class="section-head"><div><h3>مشاريعي المحفوظة على هذا الجهاز</h3><p>يمكنك استعادة مشروع سابق من القائمة.</p></div></div>
+ <div class="actions"><select id="savedProjects" style="max-width:280px;background:#06111f;color:white;border:1px solid #285071;padding:10px;border-radius:10px"></select><button onclick="loadProject()">فتح المشروع</button><button onclick="deleteProject()">حذف المشروع</button></div>
+</section>
+<section class="workspace" id="design"><h2>🎨 تحدي المصمم الصغير</h2><p>صمّم إعلاناً عن فعالية مدرسية. يجب أن يحتوي إعلانك على عنوان واضح، وصورة مناسبة، وموعد الفعالية، وعبارة تشويقية.</p><p class="hint">يمكنك تنفيذ التصميم باستخدام Canva أو أي تطبيق تصميم متاح على جهازك.</p><a class="btn" href="https://www.canva.com/" target="_blank" rel="noopener">افتح Canva</a> <button onclick="addPoint()">أنجزت التصميم +10 نقاط</button></section>
+<section class="workspace" id="security"><h2>🛡️ تحدي المحقق السيبراني</h2><p>وصلتك رسالة تقول: «حسابك سيتوقف اليوم! اضغط الرابط وأدخل كلمة المرور فوراً».</p><p><b>ما التصرف الصحيح؟</b></p><div class="actions"><button onclick="securityAnswer(false)">أضغط الرابط بسرعة</button><button onclick="securityAnswer(true)">أتأكد من المرسل وأدخل للموقع الرسمي بنفسي</button></div><p id="securityResult" class="hint" aria-live="polite"></p></section>
+<section class="workspace" id="research"><h2>🔎 تحدي الباحث</h2><p>تريد كتابة تقرير عن الطاقة الشمسية. اذكر معيارين تستخدمهما للتأكد من موثوقية الموقع الذي وجدت فيه المعلومة.</p><input id="researchAnswer" placeholder="اكتب إجابتك هنا"><button onclick="checkResearch()">تحقق من الإجابة</button><p id="researchResult" class="hint" aria-live="polite"></p></section>
+<section class="workspace" id="apps"><h2>📊 تحدي تطبيقات الحاسب</h2><p>تخيّل أن لديك جدولاً لمصروفات الفصل. ما البرنامج الأنسب لتنظيم الأرقام وحساب المجموع تلقائياً؟</p><div class="actions"><button onclick="appsAnswer(false)">PowerPoint</button><button onclick="appsAnswer(true)">Excel</button><button onclick="appsAnswer(false)">Paint</button></div><p id="appsResult" class="hint" aria-live="polite"></p></section>
+
+<section id="challenges">
+ <div class="section-head"><div><h2>🏆 تحدي الأسبوع</h2><p>مهمة قصيرة تساعدك على تطبيق ما تعلمته</p></div><span class="badge">مستوى مبتدئ</span></div>
+ <div class="card challenge"><div><h3>أنشئ صفحة تعريفية عن نفسك</h3><p>استخدم مختبر البرمجة لإضافة اسمك وهوايتك ولونك المفضل.</p></div><button class="primary" onclick="openLab('code')">نفّذ التحدي</button></div>
+</section>
+<section class="section-head"><div><h2>إشراف المعلم</h2><p>المعلم خالد عيد العتيبي – مجمع الخروعية التعليمي</p></div></section>
+</main>
+<footer>المعمل الرقمي DIGITAL LAB · تعلّم – طبّق – ابتكر<br>منصة تعليمية تجريبية بإشراف المعلم خالد عيد العتيبي</footer>
+<script>
+document.getElementById('points').textContent=localStorage.getItem('dl_points')||'0';
+const starter={html:`<h1>مرحباً بكم في موقعي</h1>
+<p>أنا أتعلم تصميم صفحات الويب.</p>
+<button onclick="sayHello()">اضغط هنا</button>`,css:`body {
+  font-family: Arial;
+  text-align: center;
+  background: #eaf6ff;
+  padding: 30px;
+}
+h1 { color: #087bd0; }
+button { padding: 10px 18px; border: 0; border-radius: 8px; background: #087bd0; color: white; }`,js:`function sayHello() {
+  alert("أهلاً بك في عالم البرمجة!");
+}`};
+function openLab(id){document.querySelectorAll('.workspace').forEach(x=>x.classList.remove('active'));let el=document.getElementById(id);el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'start'});if(id==='code')runEditors()}
+function goHome(){document.querySelectorAll('.workspace').forEach(x=>x.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
+function buildDocument(){return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${document.getElementById('cssEditor').value}</style></head><body>${document.getElementById('htmlEditor').value}<script>${document.getElementById('jsEditor').value}<\/script></body></html>`}
+function runEditors(){document.getElementById('preview').srcdoc=buildDocument()}
+function resetEditors(){document.getElementById('htmlEditor').value=starter.html;document.getElementById('cssEditor').value=starter.css;document.getElementById('jsEditor').value=starter.js;document.getElementById('studentName').value='';runEditors()}
+function addPoint(){let n=Number(localStorage.getItem('dl_points')||0)+10;localStorage.setItem('dl_points',n);document.getElementById('points').textContent=n;alert('أحسنت! أضيفت 10 نقاط على هذا الجهاز.')}
+function getProjects(){try{return JSON.parse(localStorage.getItem('dl_projects')||'{}')}catch(e){return {}}}
+function refreshProjects(){let s=document.getElementById('savedProjects');if(!s)return;let p=getProjects();s.innerHTML='';Object.keys(p).sort().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)})}
+function saveProject(){let name=document.getElementById('studentName').value.trim();if(!name){alert('اكتب اسم المشروع أولاً.');return}let p=getProjects();p[name]={html:document.getElementById('htmlEditor').value,css:document.getElementById('cssEditor').value,js:document.getElementById('jsEditor').value};localStorage.setItem('dl_projects',JSON.stringify(p));document.getElementById('saveStatus').textContent='تم حفظ مشروع «'+name+'» على هذا الجهاز.';refreshProjects()}
+function loadProject(){let name=document.getElementById('savedProjects').value,p=getProjects();if(!name||!p[name]){alert('اختر مشروعاً محفوظاً.');return}document.getElementById('studentName').value=name;document.getElementById('htmlEditor').value=p[name].html;document.getElementById('cssEditor').value=p[name].css;document.getElementById('jsEditor').value=p[name].js;runEditors()}
+function deleteProject(){let name=document.getElementById('savedProjects').value,p=getProjects();if(!name||!p[name])return;if(confirm('هل تريد حذف المشروع «'+name+'»؟')){delete p[name];localStorage.setItem('dl_projects',JSON.stringify(p));refreshProjects()}}
+function downloadProject(){let blob=new Blob([buildDocument()],{type:'text/html;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(document.getElementById('studentName').value.trim()||'my-first-page')+'.html';a.click();URL.revokeObjectURL(a.href)}
+function securityAnswer(ok){let e=document.getElementById('securityResult');e.textContent=ok?'إجابة صحيحة! لا تضغط الروابط المشبوهة، وتحقق من المصدر دائماً.':'ليست الإجابة الصحيحة. الرسائل المستعجلة التي تطلب كلمة المرور علامة تحذير.';if(ok)addPoint()}
+function appsAnswer(ok){let e=document.getElementById('appsResult');e.textContent=ok?'إجابة صحيحة! Excel مناسب للجداول والعمليات الحسابية.':'حاول مرة أخرى: نحتاج برنامجاً للجداول والحسابات.';if(ok)addPoint()}
+function checkResearch(){let v=document.getElementById('researchAnswer').value.trim();let e=document.getElementById('researchResult');if(v.length>8){e.textContent='أحسنت! من المعايير: حداثة المعلومة، مؤهلات الكاتب، الجهة الناشرة، ووجود مصادر موثوقة.';addPoint()}else e.textContent='اكتب إجابة أكثر تفصيلاً، مثل: حداثة المعلومات أو موثوقية الجهة الناشرة.'}
+runEditors();refreshProjects();
+</script>
+</body></html>
